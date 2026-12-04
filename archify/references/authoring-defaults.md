@@ -61,3 +61,18 @@ For Class omit `meta.viewBox` and keep the grid to three columns, or four only w
 For a repository or directory Tree set `layout.direction: "right"`; keep the default `"down"` for a shallow, balanced breakdown. Read [Mode placement](authoring-contract.md#mode-placement) when a mode-specific placement or viewport problem needs more detail.
 
 `finalize` performs the browser gate. Keep the complete drawing comfortably readable on desktop, with zero horizontal overflow. Use meaningful vertical rows and intrinsic-height page scroll when necessary. The 6px projected-text check is a failure floor; at 1440px, aim for ordinary context text around 7.5px or larger. See [Automated browser evidence](delivery-contract.md#automated-browser-evidence) when viewport evidence fails.
+
+## Custom conventions (Use Case & Sequence)
+
+Apply these rules by default unless the user explicitly asks to override them:
+
+- **Use Case diagrams (用例图) — color distinction for added vs. modified**:
+  - When drawing a use case diagram (typically in `workflow`, `architecture`, or `tree`), visually distinguish **新增用例 (added)** and **修改用例 (modified)** with different colors and name the mapping in `meta.legend`.
+  - Use Archify's native semantic color tokens together with `change` marks so both dark and light themes stay readable:
+    - **新增用例 (Added)**: set `change: "added"` (green accent stroke and `[+]` badge) and semantic type `backend` (green), with `meta.legend.entries.backend.label` set to `"新增用例"` (or `"Added use case"`).
+    - **修改用例 (Modified)**: set `change: "modified"` (amber/orange accent stroke and `[~]` badge) and semantic type `cloud` (amber/orange), with `meta.legend.entries.cloud.label` set to `"修改用例"` (or `"Modified use case"`).
+    - **存量 / 未变更用例 (Unchanged)**: omit `change` (or use `"unchanged"`) and use a distinct baseline type such as `external` or `frontend` (and label it in `meta.legend.entries` when shown alongside added/modified use cases).
+- **Sequence diagrams (时序图) — microservice-level participants, no standalone middleware nodes**:
+  - Keep participants after the user / client entry (用户 / 前端 / 客户端) at **microservice granularity** (微服务维度, such as 网关、订单服务、库存服务、支付服务) rather than splitting into internal classes or standalone infrastructure lifelines.
+  - Do **not** create separate `participants` / lifelines for middleware or storage components such as Redis, MySQL, PostgreSQL, MQ/Kafka, or Elasticsearch.
+  - Reflect middleware operations **on the owning microservice** instead: list key middleware in that microservice's `sublabel` (for example, `含 Redis / MySQL`), and record concrete cache/DB/MQ actions in the `note` or `label` of the surrounding cross-service message (or in `explanation`), preserving execution order and note spacing rules above.
