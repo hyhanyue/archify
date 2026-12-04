@@ -4,7 +4,7 @@
   "channel": "stable",
   "version": "3.3.1",
   "source": {
-    "repository": "https://github.com/tt-a1i/archify"
+    "repository": "https://github.com/hyhanyue/archify"
   },
-  "updateManifestUrl": "https://tt-a1i.github.io/archify/skill-updates/archify/stable.json"
+  "updateManifestUrl": "https://raw.githubusercontent.com/hyhanyue/archify/main/docs/skill-updates/archify/stable.json"
 }

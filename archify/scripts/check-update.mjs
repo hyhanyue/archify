@@ -52,7 +52,8 @@ function silent(reason) {
 }
 
 function updatesDisabled() {
-  return process.env.ARCHIFY_UPDATE_CHECK_DISABLED === '1';
+  // Automatic update checks are disabled in this fork; updates are pulled manually from hyhanyue/archify.
+  return true;
 }
 
 function isPlainObject(value) {
